@@ -94,4 +94,38 @@ You don't necessarily need to set this property yourself. If you chose not to se
 Now that we know what every property does, let's find out why there are mathematical expressions everywhere.
 
 ### Mathematical expressions
-`ToDo`
+Before I explain what and how you can do stuff with these mathematical expressions, let me tell you why I decided to use them instead of some other sort of system for animating or defining values.
+
+The reason is actually quite simple: *You can just do more with math.* You want to put your rectangle at a specific position? That's easy. Want to move it too? Also easy. Want to move it *smoothly* with some sort of easing? That's a tiny bit more complicated, but still easier than learning some complex system for easing or interpolating values that e.g. some libraries may use (mathematical expressions are also way easier for me to implement instead of some custom system or library for animation/interpolation).
+
+But that's enough about why there is math. Let's now talk about *how* there is math. \
+Using mathematical expressions in presentations is fairly easy. You basically just define the term of a function depending on time as well as the screen width and height. If that sounds way too complicated for you, just imagine it this way:
+
+You basically have a term or expression in which you can use the variables `t`, `w` and `h`. These represent the time since the current slide was switched to in seconds, the screen's width in pixels and the screen's height in pixels respecively. So you could for example use the expression `w` in your position's first expression to make that object's x-position equal to the screen's width. If your alignment would be `TOP_LEFT`, then you couldn't see that object anymore, since it's left edge now begins at the right edge of the screen (so it's basically right outside of the screen). Apart from that, there are also some constants you can use. Currently there are `pi` (referring to the value of the number pi, so approximately `3.14`) and `e` (referring to the value of Euler's number, so approximately `2.72`). Lastly, there are also some functions that can be used. Here is a list of all currently usable functions:
+
+|Function      |Description                                                  |
+|--------------|-------------------------------------------------------------|
+|`sqrt(x)`     |Computes the square root of `x`                              |
+|`exp(x)`      |Computes `e^x`                                               |
+|`ln(x)`       |Computes the natural log of `x`                              |
+|`abs(x)`      |Computes the absolute value of `x`                           |
+|`sin(x)`      |Computes the sine of `x`                                     |
+|`cos(x)`      |Computes the cosine of `x`                                   |
+|`tan(x)`      |Computes the tangent of `x`                                  |
+|`asin(x)`     |Computes the inverse of the sine of `x`                      |
+|`acos(x)`     |Computes the inverse of the cosine of `x`                    |
+|`atan(x)`     |Computes the inverse of the tangent of `x`                   |
+|`sinh(x)`     |Computes the hyperbolic sine of `x`                          |
+|`cosh(x)`     |Computes the hyperbolic cosine of `x`                        |
+|`tanh(x)`     |Computes the hyperbolic tangent of `x`                       |
+|`asinh(x)`    |Computes the inverse of the hyperbolic sine of `x`           |
+|`acosh(x)`    |Computes the inverse of the hyperbolic cosine of `x`         |
+|`atanh(x)`    |Computes the inverse of the hyperbolic tangent of `x`        |
+|`floor(x)`    |Computes the integer nearest but less than or equal to `x`   |
+|`ceil(x)`     |Computes the integer nearest but bigger than or equal to `x` |
+|`round(x)`    |Rounds `x` to the nearest integer                            |
+|`signum(x)`   |Computes the sign of `x` (-1 if `x` is negative, otherwise 1)|
+|`atan2(y,x)`  |Computes the four quadrant arc tangent of `y` and `x`        |
+|`max(x,y,...)`|Returns the highest of the supplied values                   |
+|`min(x,y,...)`|Returns the lowest of the supplied values                    |
+|`ToDo: Finish this list`||
