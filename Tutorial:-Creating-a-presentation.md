@@ -173,6 +173,7 @@ By default, the program bundles OpenSans as a default font (hence the identifier
 
 Let's say you have a font called "MyFont" that you want to import. For that, you first need two files: A TTF-file for the font with a regular weight and one with a higher weight.
 > Font Weights basically describe the thickness or *boldness* of a font. While a weight of 100 may be really light and thin, a weight of 700 would be pretty bold or thick.
+
 If you now have those two files - let's call them `MyFont-Regular.ttf` and `MyFont-Bold.ttf` - you'd then import them like so:
 
 ```json5
