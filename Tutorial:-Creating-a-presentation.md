@@ -125,8 +125,67 @@ You basically have a term or expression in which you can use the variables `t`, 
 |`ceil(x)`          |Computes the integer nearest but bigger than or equal to `x` |
 |`round(x)`         |Rounds `x` to the nearest integer                            |
 |`signum(x)`        |Computes the sign of `x` (-1 if `x` is negative, otherwise 1)|
+|`mod(a,b)`         |Returns `a % b` a.k.a. the remainder of `a / b`              |
 |`atan2(y,x)`       |Computes the four quadrant arc tangent of `y` and `x`        |
 |`max(x,y,...)`     |Returns the highest of the supplied values                   |
 |`min(x,y,...)`     |Returns the lowest of the supplied values                    |
 |`clamp(x,min,max)` |Clamps `x` between `min` and `max`                           |
 |`isEqual(a,b)`     |Returns 1 if `a` is equal to `b`, otherwise 0                |
+|`isLess(a,b)`      |Returns 1 if `a` is less than `b`, otherwise 0               |
+|`isGreater(a,b)`   |Returns 1 if `a` is greater than `b`, otherwise 0            |
+
+Lastly, there also are **easing functions**. These are fancy ways of interpolating values in the range of 0 to 1. They need a value in this range as an input and return a different value that is still in this same range. This allows you to do some smooth interpolation of e.g. a position relative to time. If you want to see how these easing functions behave, take a look at [easings.net](https://easings.net). All functions shown on there from `easeInSine` to `easeInOutCirc` are implemented, with one key difference: Instead of having seperate functions for all power-based easings (`easeInQuad`, `easeInCubic`, etc.), there is one singular function called `ease___Pow` (replace the underscores with `In`, `Out` or `InOut`) that not only takes a value in the range of 0 to 1, but also takes a second number that indicates the power that should be applied. This power can also go out of the range of the functions shown on [easings.net](https://easings.net) and can even be fractional, allowing for much more freedom.
+
+And that's almost it! We have now already recreated the template presentation. The only thing that still seems mysterious is that `fonts` field at the root of the document. But don't worry! To explain that, let's add a piece of text to our presentation.
+
+### Texts and Fonts
+Adding text is relatively easy. You basically just need to copy-paste the `RoundedRect` object, change it's `type` field to `Text` and change some parameters and fields according to the `Text` object's syntax:
+
+```json5
+{
+  fonts: {},
+  slides: [
+    {
+      background: [255,255,255],
+      content: [
+        ...
+        // New!
+        {
+          type: "Text",
+          pos: "5%;5%",
+          size: "90%;6%",
+          alignment: "TOP_LEFT",
+          color: "#3b3b3b",
+          text_alignment: "LEFT",
+          font: "Default",
+          text: [ "This is a piece of text!" ],
+          z: 1
+        }
+      ]
+    }
+  ]
+}
+```
+
+I won't go over what every property does, you can look at the wiki-page for the `Text`-Renderable for that. What's important to us right now is the `font` property: You see it's value? That's the ID of a font.
+
+By default, the program bundles OpenSans as a default font (hence the identifier "Default"). If you want to use custom fonts though, you're gonna have to import and load them somehow. That's what the `fonts` field is for.
+
+Let's say you have a font called "MyFont" that you want to import. For that, you first need two files: A TTF-file for the font with a regular weight and one with a higher weight.
+> Font Weights basically describe the thickness or *boldness* of a font. While a weight of 100 may be really light and thin, a weight of 700 would be pretty bold or thick.
+If you now have those two files - let's call them `MyFont-Regular.ttf` and `MyFont-Bold.ttf` - you'd then import them like so:
+
+```json5
+{
+  fonts: {
+    MyFont: [ "MyFont-Regular.ttf", "MyFont-Bold.ttf" ]
+  },
+  slides: [
+    ...
+  ]
+}
+```
+
+Now you can use the font called 'MyFont' in texts!
+
+And that's all there really is to creating presentations! You can look up all the fields of any Renderable on the wiki or find them through trial-and-error using the error messages given to you when viewing your presentation. Have fun!
